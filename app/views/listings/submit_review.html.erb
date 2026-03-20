@@ -1,0 +1,70 @@
+<% content_for :title, "Review & launch — Vibe Hunt" %>
+
+<div class="vh-wizard-shell">
+  <%= render "listings/wizard_sidebar", step: @wizard_step, listing: @listing %>
+
+  <div class="min-w-0 space-y-8">
+    <div>
+      <h1 class="vh-headline text-3xl md:text-4xl">Review &amp; launch</h1>
+      <p class="mt-2 vh-muted">Pick how long you want on the feed. Free tier publishes immediately; Tier 2 and 3 open checkout after this step.</p>
+    </div>
+
+    <%= render "listings/launch_checklist", listing: @listing %>
+
+    <%= form_with model: @listing, url: finalize_submission_listing_path(@listing.slug), method: :post, class: "space-y-8" do |f| %>
+      <% if @listing.errors.any? %>
+        <div class="vh-alert-error p-4 text-sm" role="alert">
+          <p class="font-semibold"><%= pluralize(@listing.errors.count, "issue") %> before launch:</p>
+          <ul class="mt-2 list-disc pl-5">
+            <% @listing.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <fieldset class="vh-fieldset space-y-4" data-controller="tier-partner" data-action="change->tier-partner#change">
+        <legend class="text-sm font-semibold vh-fg">Visibility tier</legend>
+        <p class="text-sm vh-muted">Human-sized pricing—not VC-subsidized “sponsor” rent.</p>
+
+        <div class="grid gap-3 sm:grid-cols-3">
+          <% Listing.tiers.keys.each do |tier| %>
+            <label class="relative block cursor-pointer rounded-xl focus-within:ring-2 focus-within:ring-[var(--vh-accent)] focus-within:ring-offset-2 focus-within:ring-offset-[var(--vh-bg)]">
+              <%= f.radio_button :tier, tier, class: "peer sr-only" %>
+              <span class="flex min-h-[7.5rem] flex-col rounded-xl border border-[var(--vh-border)] bg-[var(--vh-surface-2)] p-4 peer-checked:border-[var(--vh-accent)] peer-checked:bg-[var(--vh-submit-bg)]">
+                <span class="text-sm font-semibold vh-fg"><%= tier_marketing_name(tier) %></span>
+                <span class="mt-1 text-lg font-bold text-[var(--vh-accent)]"><%= tier_price_display(tier) %></span>
+                <span class="mt-auto pt-3 text-xs vh-muted"><%= tier_feed_window_days(tier) %> days on the feed · one-time</span>
+              </span>
+            </label>
+          <% end %>
+        </div>
+
+        <div data-tier-partner-target="partnerFields" class="space-y-4 rounded-xl border border-[var(--vh-border)] bg-[var(--vh-surface-2)] p-4 <%= "hidden" unless @listing.partner? %>">
+          <p class="text-sm font-semibold vh-fg">Tier 3 — partner verification</p>
+          <p class="text-xs vh-muted">We need a short attestation or upload so readers trust the placement.</p>
+          <div>
+            <%= f.label :partner_attestation_note, "Attestation note", class: "vh-label" %>
+            <%= f.text_area :partner_attestation_note, rows: 3, class: "mt-1 vh-input" %>
+          </div>
+          <div>
+            <%= f.label :partner_attestation, "Or upload a document", class: "vh-label" %>
+            <%= render "shared/file_upload",
+                  f: f,
+                  field: :partner_attestation,
+                  button_text: "Choose file",
+                  existing_filenames: (@listing.partner_attestation.attached? ? [ @listing.partner_attestation.filename.to_s ] : []) %>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="space-y-2">
+        <div class="flex flex-wrap gap-3">
+          <%= f.submit "Launch listing", class: "vh-btn-primary cursor-pointer border-0" %>
+          <%= link_to "Back", submit_media_listing_path(@listing.slug), class: "vh-btn-ghost" %>
+        </div>
+        <p class="text-xs vh-subtle">Tier 1 goes live immediately with no checkout. Tier 2 and Tier 3 continue to secure payment.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

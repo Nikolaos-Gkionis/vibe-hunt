@@ -1,0 +1,36 @@
+<% content_for :title, "Vibe Hunt — fresh AI-vibed launches" %>
+
+<div class="mb-10">
+  <p class="vh-kicker">Launch radar</p>
+  <h1 class="vh-headline mt-2 text-4xl md:text-5xl">Today’s vibes</h1>
+  <p class="vh-lead mt-3 max-w-2xl">One-time listings with honest AI disclosure. Pay once, shine for 7–90 days.</p>
+  <%= form_with url: root_path, method: :get, class: "mt-6 flex max-w-md gap-2" do %>
+    <label for="q" class="sr-only">Search listings</label>
+    <input
+      type="search"
+      name="q"
+      id="q"
+      value="<%= @search_query %>"
+      placeholder="Search products…"
+      class="vh-input flex-1"
+      autocomplete="off"
+    />
+    <button type="submit" class="vh-btn-ghost shrink-0 px-4 py-2 text-sm">Search</button>
+  <% end %>
+</div>
+
+<div class="mb-8 flex flex-wrap gap-2 text-sm">
+  <% Listing.format_categories.keys.each do |key| %>
+    <%= link_to format_category_label(key), category_path(key), class: "vh-chip" %>
+  <% end %>
+</div>
+
+<% if @listings.any? %>
+  <ul class="space-y-4">
+    <% @listings.each do |listing| %>
+      <%= render "listings/listing_row", listing: listing, compact: false %>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="vh-empty">No live listings—<%= link_to "be the first", new_listing_path, class: "vh-link" %>.</p>
+<% end %>

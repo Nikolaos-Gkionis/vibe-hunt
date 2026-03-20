@@ -1,0 +1,12 @@
+<% content_for :title, "#{@listing.name} — Vibe Hunt" %>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
+
+<% if @listing.awaiting_payment? %>
+  <%= render "listings/states/payment_pending", listing: @listing %>
+<% elsif @listing.viewer_sees_archive? %>
+  <%= render "listings/states/archived", listing: @listing %>
+<% else %>
+  <%= render "listings/states/live", listing: @listing, vote: @vote %>
+<% end %>

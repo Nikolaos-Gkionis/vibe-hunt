@@ -1,0 +1,93 @@
+<%# locals: (listing:, compact: false) %>
+<li class="vh-feed-item <%= "vh-feed-item--promoted" if listing.try(:promoted?) %>">
+  <% if listing.try(:promoted?) %>
+    <p class="vh-feed-promoted-label">Promoted</p>
+  <% end %>
+  <div class="flex gap-3 sm:gap-4">
+    <div class="shrink-0">
+      <%= link_to listing_path(listing.slug), class: "vh-feed-thumb block" do %>
+        <%= image_tag listing_feed_icon_url(listing), class: "vh-feed-thumb-img", alt: "" %>
+      <% end %>
+    </div>
+
+    <div class="min-w-0 flex-1">
+      <%= link_to listing_path(listing.slug), class: "vh-feed-title no-underline" do %>
+        <%= listing.name %>
+      <% end %>
+      <p class="mt-0.5 text-sm vh-muted"><%= listing.tagline.presence || "No tagline yet." %></p>
+      <% unless compact %>
+        <div class="mt-2 flex flex-wrap items-center gap-2">
+          <%= link_to format_category_label(listing.format_category), category_path(listing.format_category), class: "vh-feed-tag" %>
+          <span class="text-xs vh-subtle"><%= listing.kind.humanize %></span>
+        </div>
+      <% end %>
+      <% stack_badge = stack_build_badge(listing) %>
+      <% if stack_badge %>
+        <div class="mt-2"><%= stack_badge %></div>
+      <% end %>
+      <% if listing.respond_to?(:url) && listing.url.present? %>
+        <div class="mt-2 flex min-w-0 flex-wrap items-center gap-2 text-xs vh-subtle">
+          <% if listing.is_a?(Listing) %>
+            <%= tier_badge(listing) %>
+          <% end %>
+          <%= link_to listing_feed_url_display(listing.url),
+                listing.url,
+                class: "vh-link-muted min-w-0 max-w-full truncate font-medium sm:max-w-md",
+                target: "_blank",
+                rel: "noopener noreferrer",
+                title: listing.url %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="flex shrink-0 items-start gap-2 sm:gap-3">
+      <div class="flex flex-col items-center gap-0.5">
+        <% if listing.is_a?(Listing) && listing.primary_visible? %>
+          <% if authenticated? %>
+            <% if user_voted_on_listing?(listing) %>
+              <%= button_to listing_vote_path(listing.slug),
+                    method: :delete,
+                    form: { class: "m-0 inline" },
+                    class: "vh-upvote vh-upvote--active" do %>
+                <span class="vh-upvote-arrow" aria-hidden="true">▲</span>
+                <span class="vh-upvote-count"><%= listing.votes.size %></span>
+              <% end %>
+            <% else %>
+              <%= button_to listing_vote_path(listing.slug),
+                    method: :post,
+                    form: { class: "m-0 inline" },
+                    class: "vh-upvote" do %>
+                <span class="vh-upvote-arrow" aria-hidden="true">▲</span>
+                <span class="vh-upvote-count"><%= listing.votes.size %></span>
+              <% end %>
+            <% end %>
+          <% else %>
+            <%= link_to new_session_path, class: "vh-upvote vh-upvote--signin" do %>
+              <span class="vh-upvote-arrow" aria-hidden="true">▲</span>
+              <span class="vh-upvote-count"><%= listing.votes.size %></span>
+            <% end %>
+          <% end %>
+        <% elsif listing.try(:ux_demo?) %>
+          <div class="vh-upvote vh-upvote--readonly">
+            <span class="vh-upvote-arrow" aria-hidden="true">▲</span>
+            <span class="vh-upvote-count"><%= listing.votes.count %></span>
+          </div>
+        <% else %>
+          <div class="vh-upvote vh-upvote--readonly">
+            <span class="vh-upvote-arrow vh-upvote-arrow--muted" aria-hidden="true">▲</span>
+            <span class="vh-upvote-count"><%= listing.is_a?(Listing) ? listing.votes.size : 0 %></span>
+          </div>
+        <% end %>
+        <span class="text-[0.65rem] uppercase tracking-wide vh-subtle">Vibes</span>
+      </div>
+
+      <%= link_to listing_path(listing.slug, anchor: "comments"), class: "vh-feed-comment-link" do %>
+        <span class="sr-only">View comments</span>
+        <svg class="vh-feed-comment-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
+        </svg>
+        <span class="vh-feed-comment-num"><%= listing_feed_comments_count(listing) %></span>
+      <% end %>
+    </div>
+  </div>
+</li>

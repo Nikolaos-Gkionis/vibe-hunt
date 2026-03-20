@@ -1,0 +1,119 @@
+<% show_tier_select = local_assigns.fetch(:show_tier_select, true) %>
+
+<fieldset class="vh-fieldset grid gap-6 md:grid-cols-2">
+  <legend class="col-span-full pb-3 text-sm font-semibold vh-fg">Basics</legend>
+  <div class="md:col-span-2">
+    <%= f.label :name, class: "vh-label" %>
+    <%= f.text_field :name, class: "mt-1 vh-input", required: true %>
+  </div>
+  <div class="md:col-span-2">
+    <%= f.label :url, "App URL", class: "vh-label" %>
+    <%= f.url_field :url, placeholder: "https://", class: "mt-1 vh-input", required: true %>
+  </div>
+  <div class="md:col-span-2">
+    <%= f.label :tagline, class: "vh-label" %>
+    <%= f.text_field :tagline, class: "mt-1 vh-input" %>
+  </div>
+  <div class="md:col-span-2">
+    <%= f.label :description, class: "vh-label" %>
+    <%= f.text_area :description, rows: 5, class: "mt-1 vh-input" %>
+  </div>
+  <div class="md:col-span-2">
+    <%= f.label :logo, "Logo", class: "vh-label" %>
+    <p class="vh-hint">Square PNG or JPEG shows best on the feed (replaces the generated initials avatar).</p>
+    <%= render "shared/file_upload",
+          f: f,
+          field: :logo,
+          button_text: "Choose logo",
+          accept: "image/png,image/jpeg,image/webp,image/gif",
+          existing_filenames: (f.object.logo.attached? ? [ f.object.logo.filename.to_s ] : []) %>
+  </div>
+  <div class="md:col-span-2">
+    <%= f.label :screenshots, "Screenshots", class: "vh-label" %>
+    <p class="vh-hint">Optional. A few product shots appear beside your logo on the feed and in your gallery.</p>
+    <%= render "shared/file_upload",
+          f: f,
+          field: :screenshots,
+          button_text: "Choose screenshots",
+          accept: "image/png,image/jpeg,image/webp,image/gif",
+          multiple: true,
+          existing_filenames: f.object.screenshots.attachments.map { |a| a.filename.to_s } %>
+  </div>
+</fieldset>
+
+<fieldset class="vh-fieldset grid gap-6 md:grid-cols-2">
+  <legend class="col-span-full text-sm font-semibold vh-fg">Placement</legend>
+  <div>
+    <%= f.label :kind, class: "vh-label" %>
+    <%= f.select :kind, Listing.kinds.keys.map { |k| [k.humanize, k] }, {}, class: "mt-1 vh-input" %>
+  </div>
+  <div>
+    <%= f.label :format_category, "Format", class: "vh-label" %>
+    <%= f.select :format_category, Listing.format_categories.keys.map { |k| [format_category_label(k), k] }, {}, class: "mt-1 vh-input" %>
+  </div>
+  <% if show_tier_select %>
+    <div class="md:col-span-2">
+      <%= f.label :tier, "Visibility tier", class: "vh-label" %>
+      <p class="vh-hint">
+        Tier 1 free (7 days, no checkout) · Tier 2 <%= tier_price_display(:pro) %> (30 days) · Tier 3 <%= tier_price_display(:partner) %> (90 days)—one-time placement, paid tiers use Polar checkout.
+      </p>
+      <%= f.select :tier,
+            Listing.tiers.keys.map { |k| ["#{tier_marketing_name(k)} — #{tier_price_display(k)}", k] },
+            {},
+            class: "mt-2 vh-input" %>
+    </div>
+  <% else %>
+    <div class="md:col-span-2 rounded-lg border border-[var(--vh-border)] bg-[var(--vh-surface-2)] px-3 py-2 text-sm vh-muted">
+      Tier: <span class="font-semibold vh-fg"><%= f.object.tier.to_s.humanize %></span>
+      (locked after checkout—contact support to change.)
+    </div>
+  <% end %>
+</fieldset>
+
+<fieldset class="vh-fieldset grid gap-6 md:grid-cols-2">
+  <legend class="col-span-full text-sm font-semibold vh-fg">Build stack</legend>
+  <div class="md:col-span-2" data-controller="stack-other">
+    <%= f.label :stack_build, "AI / builder badge", class: "vh-label" %>
+    <p class="vh-hint mt-0.5">Optional. Shown on your card—nine common tools plus Other with your own label.</p>
+    <%= f.select :stack_build, Listing::STACK_BUILD_SELECT_OPTIONS, {},
+          class: "mt-2 vh-input",
+          data: {
+            stack_other_target: "select",
+            action: "change->stack-other#toggle"
+          } %>
+    <div class="mt-2 <%= "hidden" unless f.object.stack_ai_other? %>" data-stack-other-target="otherWrapper">
+      <%= f.label :stack_build_other, "Which tool?", class: "vh-label" %>
+      <p class="vh-hint mt-0.5">Shown on your badge as “Built with …” (max 120 characters).</p>
+      <%= f.text_field :stack_build_other,
+            class: "mt-1 vh-input",
+            maxlength: 120,
+            placeholder: "e.g. Gemini, Codeium, Tabnine…",
+            data: { stack_other_target: "otherInput" } %>
+    </div>
+  </div>
+</fieldset>
+
+<fieldset class="vh-fieldset space-y-4">
+  <legend class="text-sm font-semibold vh-fg">Trust &amp; AI</legend>
+  <div class="flex items-center gap-3">
+    <%= f.check_box :ai_assisted, class: "vh-checkbox" %>
+    <%= f.label :ai_assisted, "This product leans on AI somewhere in the stack", class: "text-sm vh-muted" %>
+  </div>
+  <div>
+    <%= f.label :ai_disclosure_note, "AI disclosure (optional but encouraged)", class: "vh-label" %>
+    <%= f.text_area :ai_disclosure_note, rows: 3, class: "mt-1 vh-input" %>
+  </div>
+  <div>
+    <%= f.label :partner_attestation_note, "Partner attestation note", class: "vh-label" %>
+    <p class="vh-hint">Required for Partner tier unless you upload a document.</p>
+    <%= f.text_area :partner_attestation_note, rows: 3, class: "mt-1 vh-input" %>
+  </div>
+  <div>
+    <%= f.label :partner_attestation, "Partner attestation upload", class: "vh-label" %>
+    <%= render "shared/file_upload",
+          f: f,
+          field: :partner_attestation,
+          button_text: "Choose file",
+          existing_filenames: (f.object.partner_attestation.attached? ? [ f.object.partner_attestation.filename.to_s ] : []) %>
+  </div>
+</fieldset>

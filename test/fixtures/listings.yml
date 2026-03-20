@@ -1,0 +1,33 @@
+<% now = Time.current %>
+
+live_app:
+  user: one
+  kind: app
+  name: Fixture Vibe App
+  slug: fixture-vibe-app
+  url: https://example.com
+  tagline: A dependable placeholder
+  description: Used in tests only.
+  format_category: web_online
+  tier: pro
+  state: live
+  ai_assisted: true
+  ai_disclosure_note: Generated copy only.
+  partner_attestation_note:
+  published_at: <%= 2.days.ago %>
+  expires_at: <%= 30.days.from_now %>
+  bump_count: 0
+
+awaiting_app:
+  user: two
+  kind: app
+  name: Awaiting Checkout
+  slug: awaiting-checkout-fixture
+  url: https://example.org
+  tagline: Pay to publish
+  description: Waiting on Polar checkout for this paid tier.
+  format_category: pwa
+  tier: pro
+  state: awaiting_payment
+  ai_assisted: false
+  bump_count: 0

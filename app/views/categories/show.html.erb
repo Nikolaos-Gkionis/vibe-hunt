@@ -1,0 +1,20 @@
+<% content_for :title, "#{format_category_label(@format_category)} — Vibe Hunt" %>
+
+<div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="vh-kicker">Category</p>
+    <h1 class="vh-headline mt-2 text-3xl md:text-4xl"><%= format_category_label(@format_category) %></h1>
+    <p class="mt-2 vh-muted">Live listings only—archived vibes stay off this page.</p>
+  </div>
+  <%= link_to "All categories", root_path, class: "vh-link text-sm" %>
+</div>
+
+<% if @listings.any? %>
+  <ul class="space-y-4">
+    <% @listings.each do |listing| %>
+      <%= render "listings/listing_row", listing: listing, compact: true %>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="vh-empty">Nothing live in this bucket yet.</p>
+<% end %>

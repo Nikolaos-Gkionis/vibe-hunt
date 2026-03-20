@@ -1,0 +1,17 @@
+<div class="mx-auto w-full md:w-2/3">
+  <% if alert = flash[:alert] %>
+    <p class="vh-alert-error mb-5 inline-block px-3 py-2 font-medium" id="alert"><%= alert %></p>
+  <% end %>
+
+  <h1 class="vh-headline text-4xl">Forgot your password?</h1>
+
+  <%= form_with url: passwords_path, class: "contents" do |form| %>
+    <div class="my-5">
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: "mt-1 vh-input" %>
+    </div>
+
+    <div class="inline">
+      <%= form.submit "Email reset instructions", class: "vh-btn-primary w-full cursor-pointer border-0 sm:w-auto" %>
+    </div>
+  <% end %>
+</div>

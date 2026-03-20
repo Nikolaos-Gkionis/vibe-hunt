@@ -1,0 +1,16 @@
+<div class="vh-panel-warn">
+  <p class="vh-panel-warn-title">Checkout pending</p>
+  <p class="vh-panel-warn-text text-sm">
+    Finish payment on Polar to publish. Below is a <strong class="font-semibold vh-fg">public preview</strong> of your listing—logo and screenshots load here the same way they will when you’re live.
+  </p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <%= link_to "Continue to checkout", checkout_listing_path(listing.slug), class: "vh-btn-dracula-warm" %>
+    <%= link_to "Edit listing", edit_listing_path(listing.slug), class: "vh-btn-ghost px-4 py-2" %>
+    <%= link_to "Back to feed", root_path, class: "vh-btn-ghost px-4 py-2" %>
+  </div>
+</div>
+
+<section class="mt-12 border-t border-[var(--vh-border)] pt-10" aria-label="Listing preview">
+  <p class="text-xs font-semibold uppercase tracking-wide vh-subtle">Public preview</p>
+  <%= render "listings/listing_detail_main", listing: listing %>
+</section>

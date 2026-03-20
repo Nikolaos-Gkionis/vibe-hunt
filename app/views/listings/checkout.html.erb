@@ -1,0 +1,36 @@
+<% content_for :title, "Checkout — #{@listing.name}" %>
+
+<div class="vh-glass rounded-2xl p-8">
+  <h1 class="vh-headline text-2xl">Pay with Polar</h1>
+  <p class="mt-2 vh-muted">
+    <%= tier_marketing_name(@listing.tier) %> (<span class="font-semibold vh-fg"><%= tier_price_display(@listing.tier) %></span> one-time)
+    · Listing #<%= @listing.id %>
+  </p>
+  <p class="mt-2 text-sm vh-subtle">Free tier never uses this page—we only route paid placements here.</p>
+
+  <% if @checkout_url.present? %>
+    <div class="mt-6">
+      <%= link_to "Open Polar checkout", @checkout_url, class: "vh-btn-primary px-6 py-3", target: "_blank", rel: "noopener noreferrer" %>
+    </div>
+    <p class="mt-4 text-xs vh-subtle">
+      Polar must send a webhook with <code class="vh-code">listing_id=<%= @listing.id %></code> (query param or metadata) so we can flip you live automatically.
+    </p>
+  <% else %>
+    <div class="vh-alert-warn mt-6 p-4 text-sm">
+      <p class="font-semibold vh-fg">Missing Polar URL</p>
+      <p class="mt-1 vh-muted">Set <code class="vh-code">POLAR_CHECKOUT_<%= @listing.tier.upcase %></code> in your environment (see README).</p>
+    </div>
+  <% end %>
+
+  <% if Rails.env.development? %>
+    <div class="vh-divider-t mt-8 pt-6">
+      <p class="text-xs font-semibold uppercase tracking-wide vh-subtle">Development shortcut</p>
+      <p class="mt-1 text-sm vh-muted">Simulate a successful payment without Polar.</p>
+      <%= button_to "Simulate paid webhook", simulate_payment_listing_path(@listing), class: "vh-btn-ghost mt-3" %>
+    </div>
+  <% end %>
+
+  <div class="mt-8">
+    <%= link_to "View listing status", listing_path(@listing), class: "vh-link text-sm" %>
+  </div>
+</div>

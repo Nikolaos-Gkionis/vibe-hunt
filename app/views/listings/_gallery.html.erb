@@ -1,0 +1,23 @@
+<%# locals: (listing:) %>
+<% if listing.is_a?(Listing) && listing.screenshots.attached? %>
+  <div class="mt-8">
+    <p class="text-xs font-semibold uppercase tracking-wide vh-subtle">Gallery</p>
+    <div class="mt-3 grid gap-3 sm:grid-cols-3">
+      <% listing.screenshots.blobs.each do |blob| %>
+        <% src = storage_blob_variant_url(blob, resize_to_limit: [ 960, 600 ]) %>
+        <% if src.present? %>
+          <%= image_tag src, class: "vh-gallery-img w-full rounded-xl border border-[var(--vh-border)] object-cover shadow-sm", alt: "" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+<% elsif listing.respond_to?(:gallery_urls) && listing.gallery_urls.any? %>
+  <div class="mt-8">
+    <p class="text-xs font-semibold uppercase tracking-wide vh-subtle">Gallery</p>
+    <div class="mt-3 grid gap-3 sm:grid-cols-3">
+      <% listing.gallery_urls.each do |url| %>
+        <%= image_tag url, class: "vh-gallery-img w-full rounded-xl border border-[var(--vh-border)] object-cover shadow-sm", alt: "" %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

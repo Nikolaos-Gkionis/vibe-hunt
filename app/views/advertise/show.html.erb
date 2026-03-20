@@ -1,0 +1,100 @@
+<% content_for :title, "Advertise on Vibe Hunt" %>
+
+<div class="mx-auto max-w-3xl text-center">
+  <p class="vh-kicker">Reach builders without the VC subsidy game</p>
+  <h1 class="vh-headline mt-3 text-4xl leading-tight md:text-5xl">
+    Fair launch pricing on <span class="text-[var(--vh-accent)]">Vibe Hunt</span>
+  </h1>
+  <p class="vh-lead mx-auto mt-4 max-w-xl">
+    Other directories gate real visibility behind sponsor tiers that cost thousands a month—we’re built for indie makers.
+    You get a calm feed, honest AI disclosure, and <strong class="font-semibold text-[var(--vh-fg)]">human-sized</strong> placement fees.
+  </p>
+  <%= link_to "Submit a listing", new_listing_path, class: "mt-6 inline-block text-sm font-semibold vh-link" %>
+</div>
+
+<section class="mx-auto mt-16 max-w-4xl" aria-labelledby="pricing-tiers">
+  <h2 id="pricing-tiers" class="vh-headline text-center text-2xl md:text-3xl">Simple tiers</h2>
+  <p class="mx-auto mt-2 max-w-2xl text-center text-sm vh-muted">
+    One-time placement for a fixed window on the feed. Tier 1 is free and publishes instantly—no checkout, no Polar.
+    Tier 2 and Tier 3 use a short Polar checkout you control in your own dashboard.
+  </p>
+
+  <div class="mt-10 grid gap-6 lg:grid-cols-3">
+    <article class="vh-card flex flex-col text-left">
+      <p class="text-xs font-semibold uppercase tracking-wide text-[var(--vh-fg-subtle)]">Tier 1</p>
+      <p class="mt-2 vh-headline text-2xl">Free</p>
+      <p class="mt-1 text-sm vh-muted"><%= tier_feed_window_days(:free) %> days on the feed</p>
+      <ul class="mt-4 flex-1 space-y-2 text-sm vh-muted">
+        <li>Instant publish—no payment step</li>
+        <li>Full listing, votes, and comments</li>
+        <li>Great for first ships and experiments</li>
+      </ul>
+      <%= link_to "Start free", new_listing_path, class: "vh-btn-solid-neutral mt-6 inline-block text-center text-sm no-underline" %>
+    </article>
+
+    <article class="vh-card relative flex flex-col text-left ring-2 ring-[var(--vh-accent)] ring-offset-2 ring-offset-[var(--vh-bg)]">
+      <p class="absolute right-4 top-4 rounded-full bg-[var(--vh-submit-bg)] px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-[var(--vh-submit-text)]">Popular</p>
+      <p class="text-xs font-semibold uppercase tracking-wide text-[var(--vh-fg-subtle)]">Tier 2</p>
+      <p class="mt-2 vh-headline text-2xl"><%= tier_price_display(:pro) %></p>
+      <p class="mt-1 text-sm vh-muted"><%= tier_feed_window_days(:pro) %> days on the feed · one-time</p>
+      <ul class="mt-4 flex-1 space-y-2 text-sm vh-muted">
+        <li>Longer runway for traction and feedback</li>
+        <li>Same feed treatment—no “pay-to-win” ranking</li>
+        <li>Checkout via Polar when you’re ready</li>
+      </ul>
+      <%= link_to "Choose Tier 2", new_listing_path, class: "vh-btn-primary mt-6 inline-block border-0 text-center text-sm no-underline" %>
+    </article>
+
+    <article class="vh-card flex flex-col text-left">
+      <p class="text-xs font-semibold uppercase tracking-wide text-[var(--vh-fg-subtle)]">Tier 3</p>
+      <p class="mt-2 vh-headline text-2xl"><%= tier_price_display(:partner) %></p>
+      <p class="mt-1 text-sm vh-muted"><%= tier_feed_window_days(:partner) %> days on the feed · one-time</p>
+      <ul class="mt-4 flex-1 space-y-2 text-sm vh-muted">
+        <li>Maximum visibility window</li>
+        <li>Light partner attestation for reader trust</li>
+        <li>Still a fraction of “big directory” sponsor pricing</li>
+      </ul>
+      <%= link_to "Choose Tier 3", new_listing_path, class: "vh-btn-accent-soft mt-6 inline-block text-center text-sm no-underline" %>
+    </article>
+  </div>
+</section>
+
+<section class="mx-auto mt-20 max-w-4xl">
+  <h2 class="vh-headline text-center text-2xl md:text-3xl">What you’re buying</h2>
+  <div class="mt-10 grid gap-6 sm:grid-cols-2">
+    <div class="vh-glass rounded-2xl p-5">
+      <h3 class="vh-headline text-lg">Feed presence</h3>
+      <p class="mt-2 text-sm vh-muted">Your card sits in the same stream as everything else—readers judge the product, not the invoice behind it.</p>
+    </div>
+    <div class="vh-glass rounded-2xl p-5">
+      <h3 class="vh-headline text-lg">Honest stack labels</h3>
+      <p class="mt-2 text-sm vh-muted">Optional AI / builder badges and disclosure fields so the community knows how the thing was shipped.</p>
+    </div>
+  </div>
+</section>
+
+<section id="formats" class="mx-auto mt-20 max-w-4xl space-y-8">
+  <h2 class="vh-headline text-center text-2xl md:text-3xl">Formats we showcase</h2>
+
+  <article class="vh-card flex flex-col gap-6 lg:flex-row lg:items-center">
+    <div class="flex-1">
+      <h3 class="vh-headline text-xl">Web &amp; desktop apps</h3>
+      <p class="mt-2 text-sm vh-muted">SaaS, PWAs, extensions, CLIs—pick the format that matches how people install.</p>
+      <%= link_to "List your product", new_listing_path, class: "vh-btn-solid-neutral mt-4 inline-block text-sm" %>
+    </div>
+    <div class="vh-glass flex-1 rounded-xl border border-dashed border-[var(--vh-border)] p-6 text-left text-sm vh-muted">
+      <p class="text-xs font-semibold uppercase tracking-wide vh-subtle">Preview</p>
+      <p class="mt-3 font-semibold vh-fg">Your product</p>
+      <p class="mt-1">Tagline, link out, and optional gallery tiles.</p>
+    </div>
+  </article>
+</section>
+
+<section class="vh-glass mx-auto mt-24 max-w-3xl rounded-2xl p-8 text-center">
+  <h2 class="vh-headline text-2xl">Questions or custom bundles?</h2>
+  <p class="mt-2 text-sm vh-muted">We’re not trying to recreate five‑figure sponsor menus—email us if you need something bespoke.</p>
+  <%= link_to "hello@vibehunt.dev", "mailto:hello@vibehunt.dev", class: "vh-link mt-4 inline-block text-sm font-semibold" %>
+  <div class="mt-6">
+    <%= link_to "Back to the feed", root_path, class: "vh-btn-primary inline-block border-0 px-5 py-2.5 text-sm no-underline" %>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+<div class="flex flex-col gap-8 lg:flex-row lg:items-start">
+  <div class="flex-1">
+    <%= render "listings/listing_detail_main", listing: listing %>
+  </div>
+
+  <aside class="vh-glass w-full max-w-sm rounded-2xl p-5">
+    <p class="text-xs font-semibold uppercase tracking-wide vh-subtle">Vibe meter</p>
+    <p class="vh-headline mt-2 text-3xl"><%= listing.votes.count %></p>
+    <p class="text-sm vh-muted">Upvotes from the community.</p>
+    <% if listing.try(:ux_demo?) %>
+      <p class="vh-demo-banner mt-4 rounded-lg px-3 py-2 text-xs">
+        Demo listing from <code class="rounded px-1 font-mono text-[0.7rem] vh-code">data/ux_apps.json</code>—voting is disabled.
+      </p>
+    <% elsif authenticated? %>
+      <div class="mt-4">
+        <% if vote %>
+          <%= button_to "Remove vibe", listing_vote_path(listing), method: :delete, class: "vh-btn-ghost w-full py-2.5" %>
+        <% else %>
+          <%= button_to "Send a vibe", listing_vote_path(listing), method: :post, class: "vh-btn-primary w-full border-0 py-2.5" %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="mt-4 text-sm vh-muted"><%= link_to "Sign in", new_session_path, class: "vh-link" %> to vote.</p>
+    <% end %>
+    <% if listing.vibe_check_status.present? %>
+      <div class="vh-divider-t mt-6 pt-4 text-xs vh-muted">
+        <p class="font-semibold vh-fg">Vibe-Check</p>
+        <p class="mt-1">Status: <%= listing.vibe_check_status %></p>
+      </div>
+    <% end %>
+    <div class="mt-4 text-xs vh-subtle">
+      Live until <%= l listing.expires_at, format: :long %> · <%= listing.tier.to_s.humanize %> tier
+    </div>
+  </aside>
+</div>
+
+<%= render "listings/comments_section", listing: listing, comments: @comments %>

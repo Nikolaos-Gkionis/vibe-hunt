@@ -1,0 +1,27 @@
+<% content_for :title, "Edit #{@listing.name} — Vibe Hunt" %>
+
+<div class="mb-8">
+  <h1 class="vh-headline text-4xl md:text-5xl">Edit listing</h1>
+  <p class="mt-2 vh-muted">Update copy, media, and placement. Tier stays fixed after you’ve gone live (or completed checkout on paid tiers).</p>
+</div>
+
+<%= form_with model: @listing, class: "space-y-8" do |f| %>
+  <% if @listing.errors.any? %>
+    <div class="vh-alert-error p-4 text-sm">
+      <p class="font-semibold"><%= pluralize(@listing.errors.count, "issue") %> to fix:</p>
+      <ul class="mt-2 list-disc pl-5">
+        <% @listing.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= render "listings/form_fields", f: f, show_tier_select: @listing.awaiting_payment? %>
+
+  <div class="flex flex-wrap gap-3">
+    <%= f.submit "Save changes", class: "vh-btn-primary cursor-pointer border-0" %>
+    <%= link_to "View on site", listing_path(@listing.slug), class: "vh-btn-ghost" %>
+    <%= link_to "Back to my submissions", my_submissions_path, class: "vh-btn-ghost" %>
+  </div>
+<% end %>

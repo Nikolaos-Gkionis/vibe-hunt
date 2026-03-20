@@ -1,0 +1,33 @@
+<% content_for :title, "Sign up — Vibe Hunt" %>
+
+<div class="mx-auto max-w-md">
+  <h1 class="vh-headline text-2xl">Create an account</h1>
+  <p class="mt-2 text-sm vh-muted">One login per maker. Passwords are hashed with bcrypt.</p>
+
+  <%= form_with model: @user, url: registration_path, class: "mt-8 space-y-4" do |f| %>
+    <% if @user.errors.any? %>
+      <div class="vh-alert-error p-3 text-sm">
+        <%= @user.errors.full_messages.to_sentence %>
+      </div>
+    <% end %>
+
+    <div>
+      <%= f.label :email_address, class: "vh-label" %>
+      <%= f.email_field :email_address, required: true, autocomplete: "username", class: "mt-1 vh-input" %>
+    </div>
+    <div>
+      <%= f.label :password, class: "vh-label" %>
+      <%= f.password_field :password, required: true, autocomplete: "new-password", class: "mt-1 vh-input" %>
+    </div>
+    <div>
+      <%= f.label :password_confirmation, class: "vh-label" %>
+      <%= f.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "mt-1 vh-input" %>
+    </div>
+    <%= f.submit "Sign up", class: "vh-btn-primary w-full cursor-pointer border-0 py-3" %>
+  <% end %>
+
+  <p class="mt-6 text-center text-sm vh-muted">
+    Already have an account?
+    <%= link_to "Sign in", new_session_path, class: "vh-link" %>
+  </p>
+</div>

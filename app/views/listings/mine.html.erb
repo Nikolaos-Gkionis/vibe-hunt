@@ -1,0 +1,41 @@
+<% content_for :title, "My submissions — Vibe Hunt" %>
+
+<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div>
+    <p class="vh-kicker">Account</p>
+    <h1 class="vh-headline mt-2 text-4xl md:text-5xl">My submissions</h1>
+    <p class="mt-2 vh-muted">Everything you’ve submitted, with quick links to edit or open the public page.</p>
+  </div>
+  <%= link_to "New submission", new_listing_path, class: "vh-nav-cta inline-flex shrink-0 justify-center no-underline" %>
+</div>
+
+<% if @listings.any? %>
+  <ul class="space-y-3">
+    <% @listings.each do |listing| %>
+      <li class="flex flex-col gap-3 rounded-xl border border-[var(--vh-border)] bg-[var(--vh-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <%= link_to listing.name, listing_path(listing.slug), class: "truncate text-base font-semibold vh-link" %>
+            <span class="rounded-md border border-[var(--vh-border)] px-2 py-0.5 text-xs font-medium vh-muted"><%= listing.state.to_s.humanize %></span>
+            <span class="text-xs vh-subtle"><%= tier_marketing_name(listing.tier) %> · <%= tier_price_display(listing.tier) %></span>
+          </div>
+          <% if listing.tagline.present? %>
+            <p class="mt-1 truncate text-sm vh-muted"><%= listing.tagline %></p>
+          <% end %>
+        </div>
+        <div class="flex shrink-0 flex-wrap gap-2">
+          <% if listing.draft? && (p = draft_submission_continue_path(listing)) %>
+            <%= link_to "Continue submission", p, class: "vh-btn-primary px-4 py-2 text-sm no-underline border-0" %>
+          <% end %>
+          <%= link_to "Edit", edit_listing_path(listing.slug), class: "vh-btn-ghost px-4 py-2 text-sm no-underline" %>
+          <%= link_to "View", listing_path(listing.slug), class: "vh-btn-ghost px-4 py-2 text-sm no-underline" %>
+          <% if listing.awaiting_payment? %>
+            <%= link_to "Checkout", checkout_listing_path(listing.slug), class: "vh-btn-primary px-4 py-2 text-sm no-underline" %>
+          <% end %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="vh-empty">You haven’t submitted anything yet—<%= link_to "create your first listing", new_listing_path, class: "vh-link" %>.</p>
+<% end %>

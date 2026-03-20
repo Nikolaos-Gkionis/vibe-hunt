@@ -1,0 +1,46 @@
+<%# locals: listing: %>
+<% required_done = listing.wizard_main_complete? && listing.wizard_media_complete? %>
+<% gallery_done = listing.screenshots.attached? && listing.screenshots.any? %>
+<% tag_done = listing.format_category.present? %>
+
+<section class="rounded-xl border border-[var(--vh-border)] bg-[var(--vh-surface-2)] p-5" aria-labelledby="checklist-required">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 id="checklist-required" class="text-sm font-semibold vh-fg">Before you launch</h2>
+    <% pct = [ listing.wizard_main_complete?, listing.wizard_media_complete?, gallery_done, tag_done ].count(true) %>
+    <span class="rounded-full border border-[var(--vh-chip-border)] bg-[var(--vh-chip-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--vh-chip-text)]"><%= pct %> / 4 extras</span>
+  </div>
+  <p class="mt-1 text-xs vh-muted">Required items are enforced when you publish. Below is a quick sanity check.</p>
+
+  <ul class="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+    <li class="flex items-start gap-2">
+      <span class="vh-wizard-check <%= "vh-wizard-check--done" if listing.name.present? %>" aria-hidden="true"><%= "✓" if listing.name.present? %></span>
+      <span class="vh-muted">Product name</span>
+    </li>
+    <li class="flex items-start gap-2">
+      <span class="vh-wizard-check <%= "vh-wizard-check--done" if listing.tagline.present? %>" aria-hidden="true"><%= "✓" if listing.tagline.present? %></span>
+      <span class="vh-muted">Tagline</span>
+    </li>
+    <li class="flex items-start gap-2">
+      <span class="vh-wizard-check <%= "vh-wizard-check--done" if listing.description.present? %>" aria-hidden="true"><%= "✓" if listing.description.present? %></span>
+      <span class="vh-muted">Description</span>
+    </li>
+    <li class="flex items-start gap-2">
+      <span class="vh-wizard-check <%= "vh-wizard-check--done" if listing.logo.attached? %>" aria-hidden="true"><%= "✓" if listing.logo.attached? %></span>
+      <span class="vh-muted">Thumbnail logo</span>
+    </li>
+    <li class="flex items-start gap-2">
+      <span class="vh-wizard-check <%= "vh-wizard-check--done" if gallery_done %>" aria-hidden="true"><%= "✓" if gallery_done %></span>
+      <span class="vh-muted">Gallery images (recommended)</span>
+    </li>
+    <li class="flex items-start gap-2">
+      <span class="vh-wizard-check <%= "vh-wizard-check--done" if tag_done %>" aria-hidden="true"><%= "✓" if tag_done %></span>
+      <span class="vh-muted">Launch format tag</span>
+    </li>
+  </ul>
+
+  <% unless required_done %>
+    <p class="mt-4 rounded-lg border border-[var(--vh-warn-border)] bg-[var(--vh-warn-bg)] p-3 text-sm text-[var(--vh-warn-fg)]" role="status">
+      Finish <strong>Main info</strong> and <strong>Images &amp; media</strong> before publishing.
+    </p>
+  <% end %>
+</section>

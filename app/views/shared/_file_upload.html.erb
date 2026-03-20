@@ -1,0 +1,38 @@
+<%# locals: (f:, field:, button_text:, accept: nil, multiple: false, existing_filenames: []) %>
+<% field_errors = f.object.errors[field] %>
+<% input_id = "#{f.object_name}_#{field}" %>
+<% existing = Array(local_assigns.fetch(:existing_filenames, [])).map(&:to_s).reject(&:blank?) %>
+<% file_attrs = {
+     id: input_id,
+     class: "absolute inset-0 z-[1] h-full min-h-10 w-full cursor-pointer opacity-0",
+     data: {
+       file_upload_target: "input",
+       action: "change->file-upload#updateNames"
+     }
+   } %>
+<% file_attrs[:aria] = { invalid: "true", describedby: "#{input_id}_error" } if field_errors.any? %>
+<% file_attrs[:accept] = accept if accept.present? %>
+<% file_attrs[:multiple] = true if multiple %>
+<div class="vh-file-upload mt-2" data-controller="file-upload">
+  <div class="relative inline-flex h-10 min-h-10 min-w-[9rem] shrink-0 items-stretch">
+    <span class="vh-file-input-btn pointer-events-none inline-flex select-none items-center justify-center rounded-[0.75rem] border px-4 text-sm font-semibold">
+      <%= button_text %>
+    </span>
+    <%= f.file_field field, **file_attrs %>
+  </div>
+  <% if existing.any? %>
+    <p class="mt-2 text-sm vh-muted" id="<%= input_id %>_current">
+      <span class="font-medium vh-fg">Current file<%= "s" if existing.size > 1 %>:</span>
+      <%= safe_join(existing.map { |n| tag.code(n, class: "rounded px-1 text-xs font-mono vh-code") }, ", ") %>
+    </p>
+  <% end %>
+  <p
+    id="<%= input_id %>_pending"
+    class="mt-2 hidden text-sm vh-muted"
+    data-file-upload-target="pendingHint"
+    aria-live="polite"
+  ></p>
+  <% if field_errors.any? %>
+    <p id="<%= input_id %>_error" class="mt-2 text-sm vh-file-upload-error" role="alert"><%= field_errors.first %></p>
+  <% end %>
+</div>

@@ -1,0 +1,61 @@
+<%# locals: step: (:main | :media | :review), listing: %>
+<aside class="space-y-6 lg:sticky lg:top-24" aria-label="Submission steps">
+  <div class="vh-wizard-project">
+    <p class="text-xs font-semibold uppercase tracking-wide text-[var(--vh-fg-subtle)]">Your listing</p>
+    <p class="mt-1 truncate font-semibold text-[var(--vh-fg)]"><%= listing.name.presence || "Untitled" %></p>
+    <p class="mt-0.5 text-xs text-[var(--vh-fg-muted)]">In progress</p>
+  </div>
+
+  <nav class="vh-wizard-nav" aria-label="Steps">
+    <% main_current = (step == :main) %>
+    <% media_current = (step == :media) %>
+    <% review_current = (step == :review) %>
+
+    <% if listing.persisted? %>
+      <%= link_to submit_main_listing_path(listing.slug),
+            class: "vh-wizard-nav-link #{ "vh-wizard-nav--current" if main_current }",
+            "aria-current": (main_current ? "step" : nil) do %>
+        <span class="vh-wizard-check <%= "vh-wizard-check--done" if listing.wizard_main_complete? && !main_current %>" aria-hidden="true">
+          <%= "✓" if listing.wizard_main_complete? && !main_current %>
+        </span>
+        Main info
+      <% end %>
+    <% else %>
+      <span class="vh-wizard-nav--current flex items-center gap-2 rounded-lg px-3 py-2" aria-current="step">
+        <span class="vh-wizard-check" aria-hidden="true"></span>
+        Main info
+      </span>
+    <% end %>
+
+    <% if listing.persisted? %>
+      <%= link_to submit_media_listing_path(listing.slug),
+            class: "vh-wizard-nav-link #{ "vh-wizard-nav--current" if media_current }",
+            "aria-current": (media_current ? "step" : nil) do %>
+        <span class="vh-wizard-check <%= "vh-wizard-check--done" if listing.wizard_media_complete? && !media_current %>" aria-hidden="true">
+          <%= "✓" if listing.wizard_media_complete? && !media_current %>
+        </span>
+        Images &amp; media
+      <% end %>
+    <% else %>
+      <span class="vh-wizard-nav--disabled flex items-center gap-2 rounded-lg px-3 py-2">
+        <span class="vh-wizard-check" aria-hidden="true"></span>
+        Images &amp; media
+      </span>
+    <% end %>
+
+    <% review_enabled = listing.persisted? && listing.wizard_main_complete? && listing.wizard_media_complete? %>
+    <% if review_enabled %>
+      <%= link_to submit_review_listing_path(listing.slug),
+            class: "vh-wizard-nav-link #{ "vh-wizard-nav--current" if review_current }",
+            "aria-current": (review_current ? "step" : nil) do %>
+        <span class="vh-wizard-check" aria-hidden="true"></span>
+        Review &amp; launch
+      <% end %>
+    <% else %>
+      <span class="vh-wizard-nav--disabled flex items-center gap-2 rounded-lg px-3 py-2">
+        <span class="vh-wizard-check" aria-hidden="true"></span>
+        Review &amp; launch
+      </span>
+    <% end %>
+  </nav>
+</aside>

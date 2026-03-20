@@ -1,0 +1,26 @@
+<%# locals: f: %>
+
+<fieldset class="vh-fieldset space-y-6">
+  <legend class="text-sm font-semibold vh-fg">Images &amp; media</legend>
+  <div>
+    <%= f.label :logo, "Logo / thumbnail", class: "vh-label" %>
+    <p class="vh-hint">Square PNG or JPEG shows best on the feed (required before launch).</p>
+    <%= render "shared/file_upload",
+          f: f,
+          field: :logo,
+          button_text: "Choose logo",
+          accept: "image/png,image/jpeg,image/webp,image/gif",
+          existing_filenames: (f.object.logo.attached? ? [ f.object.logo.filename.to_s ] : []) %>
+  </div>
+  <div>
+    <%= f.label :screenshots, "Screenshots", class: "vh-label" %>
+    <p class="vh-hint">Optional. Product shots appear beside your logo and in your gallery.</p>
+    <%= render "shared/file_upload",
+          f: f,
+          field: :screenshots,
+          button_text: "Choose screenshots",
+          accept: "image/png,image/jpeg,image/webp,image/gif",
+          multiple: true,
+          existing_filenames: f.object.screenshots.attachments.map { |a| a.filename.to_s } %>
+  </div>
+</fieldset>

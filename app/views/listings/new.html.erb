@@ -1,0 +1,34 @@
+<% content_for :title, "Submit a vibe — Vibe Hunt" %>
+
+<div class="vh-wizard-shell">
+  <%= render "listings/wizard_sidebar", step: @wizard_step, listing: @listing %>
+
+  <div class="min-w-0">
+    <div class="mb-8">
+      <h1 class="vh-headline text-3xl md:text-4xl">Ship your vibe</h1>
+      <p class="mt-2 vh-muted">
+        Three quick steps—main info, media, then review. <strong class="font-semibold text-[var(--vh-fg)]">Tier 1 is free</strong> and goes live instantly; paid tiers use a simple checkout (no five‑figure sponsor tax).
+      </p>
+    </div>
+
+    <%= form_with model: @listing, class: "space-y-8" do |f| %>
+      <% if @listing.errors.any? %>
+        <div class="vh-alert-error p-4 text-sm" role="alert">
+          <p class="font-semibold"><%= pluralize(@listing.errors.count, "issue") %> to fix:</p>
+          <ul class="mt-2 list-disc pl-5">
+            <% @listing.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= render "listings/form_wizard_main_fields", f: f %>
+
+      <div class="flex flex-wrap gap-3">
+        <%= f.submit "Save & continue", class: "vh-btn-primary cursor-pointer border-0" %>
+        <%= link_to "Cancel", root_path, class: "vh-btn-ghost" %>
+      </div>
+    <% end %>
+  </div>
+</div>
