@@ -22,7 +22,8 @@ class ListingsController < ApplicationController
       q = ActiveRecord::Base.sanitize_sql_like(params[:q].to_s.strip)
       scope = scope.where("listings.name ILIKE ? OR listings.tagline ILIKE ?", "%#{q}%", "%#{q}%")
     end
-    live = scope.recent_first.limit(50).to_a
+    pool = scope.recent_first.limit(HomeFeed::POOL_LIMIT).to_a
+    live = HomeFeed.mix(pool, limit: 50)
     @listings = merge_ux_demo_listings(live, params[:q])
     @search_query = params[:q]
   end

@@ -8,6 +8,8 @@ class CategoriesController < ApplicationController
     end
 
     @format_category = key
-    @listings = Listing.on_primary_feed.in_format_category(key).with_attached_logo.includes(:votes, :comments).recent_first.limit(50)
+    pool = Listing.on_primary_feed.in_format_category(key).with_attached_logo.includes(:votes, :comments)
+      .recent_first.limit(HomeFeed::POOL_LIMIT).to_a
+    @listings = HomeFeed.mix(pool, limit: 50)
   end
 end
